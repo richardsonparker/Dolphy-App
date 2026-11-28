@@ -147,7 +147,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import rikka.shizuku.Shizuku
 import kotlin.random.Random
 enum class SpamType {
     CONTINUITY, EASY_SETUP, FAST_PAIR, SWIFT_PAIR, XIAOMI, VIVO, PHANTOM
@@ -642,13 +641,6 @@ fun MainScaffold(
             composable("other/bluetooth_whisperpair") {
                 com.droid.dolphy.bluetooth.whisperpair.WhisperPairBluetoothScreen(
                     navController = screenNavController
-                )
-            }
-            composable("other/bluetooth_jammer") {
-                val accent = MaterialTheme.colorScheme.primary
-                BluetoothJammerScanScreen(
-                    onBack = { screenNavController.popBackStack() },
-                    accentColor = accent
                 )
             }
             composable("ble_spam_screen") {

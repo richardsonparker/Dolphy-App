@@ -18,11 +18,9 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import com.droid.dolphy.RootUtils
-import com.droid.dolphy.ShizukuHelper
 import com.droid.dolphy.plugin.PluginManager
 import org.json.JSONArray
 import org.json.JSONObject
-import rikka.shizuku.Shizuku
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
@@ -1024,44 +1022,21 @@ class PluginDeviceApis(private val context: Context, private val pluginId: Strin
     }
 
 
-    fun shizukuAvailable(): Boolean = try {
-        Shizuku.pingBinder()
-    } catch (_: Exception) {
-        false
-    }
+    fun shizukuAvailable(): Boolean = false
 
-    fun shizukuHasPermission(): Boolean = try {
-        Shizuku.pingBinder() &&
-            Shizuku.checkSelfPermission() == android.content.pm.PackageManager.PERMISSION_GRANTED
-    } catch (_: Exception) {
-        false
-    }
+    fun shizukuHasPermission(): Boolean = false
 
-    fun shizukuRequestPermission() {
-        try {
-            if (Shizuku.pingBinder() &&
-                Shizuku.checkSelfPermission() != android.content.pm.PackageManager.PERMISSION_GRANTED
-            ) {
-                Shizuku.requestPermission(PluginManager.SHIZUKU_REQUEST_CODE)
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "shizukuRequestPermission", e)
-        }
-    }
+    fun shizukuRequestPermission() { /* removed in this build */ }
 
     fun shizukuExec(command: String, callback: (String) -> Unit) {
-        io.execute {
-            val result = try {
-                ShizukuHelper.runShellCommandWithOutput(command)
-            } catch (t: Throwable) {
-                Log.w(TAG, "shizukuExec", t)
+        mainHandler.post {
+            callback(
                 JSONObject()
                     .put("code", -1)
                     .put("out", "")
-                    .put("err", t.message ?: t.javaClass.simpleName)
+                    .put("err", "Shizuku support is removed in this build")
                     .toString()
-            }
-            mainHandler.post { callback(result) }
+            )
         }
     }
 

@@ -17,11 +17,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.droid.dolphy"
+        applicationId = "com.droid.dolphy.noroot"
         minSdk = 26
         targetSdk = 36
         versionCode = 27
         versionName = "2.7"
+        resConfigs("en")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -129,8 +130,6 @@ dependencies {
     implementation("io.ktor:ktor-server-cors:${libs.versions.ktor.get()}")
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.zxing.core)
-    implementation(libs.shizuku.api)
-    implementation(libs.shizuku.provider)
 
     implementation("org.mozilla:rhino:1.7.15")
     implementation("org.nanohttpd:nanohttpd:2.3.1")
