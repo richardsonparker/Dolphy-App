@@ -155,6 +155,11 @@ object PluginStoreRepository {
 
 
     suspend fun refresh(force: Boolean = false) {
+        _plugins.value = emptyList()
+        _loadState.value = StoreLoadState.ERROR
+        _error.value = "The plugin store is disabled in this build"
+        return
+        @Suppress("UNREACHABLE_CODE")
         if (_loadState.value == StoreLoadState.LOADING) return
         if (!force && _loadState.value == StoreLoadState.READY && _plugins.value.isNotEmpty()) return
         _loadState.value = StoreLoadState.LOADING
@@ -245,6 +250,11 @@ object PluginStoreRepository {
     }
 
     suspend fun install(plugin: StorePlugin): Result<Unit> {
+        return Result.failure(IllegalStateException("Plugin installation is disabled in this build"))
+    }
+
+    @Suppress("unused")
+    private suspend fun installDisabled(plugin: StorePlugin): Result<Unit> {
         if (!initialized) return Result.failure(IllegalStateException(appContext.getString(R.string.store_error_not_ready)))
         markInstalling(plugin.key, true)
         return try {

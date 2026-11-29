@@ -6,7 +6,6 @@ import android.os.Looper
 import android.widget.Toast
 import com.chaquo.python.PyObject
 import com.droid.dolphy.RootUtils
-import com.droid.dolphy.ShizukuHelper
 import com.droid.dolphy.plugin.PluginRegistry
 import com.droid.dolphy.plugin.PluginReflection
 import com.droid.dolphy.plugin.PluginBleModeRegistry
@@ -352,17 +351,9 @@ class PythonPluginBridge(
         return true
     }
 
-    fun shellExec(command: String): String {
-        return try {
-            val process = ProcessBuilder("sh", "-c", command).redirectErrorStream(false).start()
-            val out = BufferedReader(InputStreamReader(process.inputStream)).use { it.readText() }
-            val err = BufferedReader(InputStreamReader(process.errorStream)).use { it.readText() }
-            val code = process.waitFor()
-            JSONObject().put("ok", code == 0).put("code", code).put("out", out).put("err", err).put("via", "shell").toString()
-        } catch (t: Throwable) {
-            JSONObject().put("ok", false).put("code", -1).put("out", "").put("err", t.message ?: t.javaClass.simpleName).put("via", "shell").toString()
-        }
-    }
+    fun shellExec(command: String): String =
+        JSONObject().put("ok", false).put("code", -1).put("out", "")
+            .put("err", "Shell execution is removed in this build").put("via", "shell").toString()
 
     fun rootExec(command: String): String {
         return try {
@@ -373,7 +364,8 @@ class PythonPluginBridge(
         }
     }
 
-    fun shizukuExec(command: String): String = ShizukuHelper.runShellCommandWithOutput(command)
+    fun shizukuExec(command: String): String =
+        JSONObject().put("code", -1).put("out", "").put("err", "Shizuku support is removed in this build").toString()
 
     fun smartExec(command: String): String {
         val shizuku = runCatching { JSONObject(shizukuExec(command)) }.getOrNull()

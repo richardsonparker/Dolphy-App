@@ -28,7 +28,6 @@ import androidx.core.content.FileProvider
 
 object PluginManager {
     private const val TAG = "PluginManager"
-    const val SHIZUKU_REQUEST_CODE = 0xD01F
 
     private lateinit var appContext: Context
     private val pluginsDir by lazy { appContext.getDir("dolphy_plugins", Context.MODE_PRIVATE) }
@@ -328,6 +327,11 @@ object PluginManager {
     }
 
     fun installFromFile(sourceFile: File): Result<PluginManifest> {
+        return Result.failure(IllegalStateException("Plugin installation is disabled in this build"))
+    }
+
+    @Suppress("unused")
+    private fun installFromFileDisabled(sourceFile: File): Result<PluginManifest> {
         if (!sourceFile.exists()) return Result.failure(IllegalArgumentException("File not found"))
         return try {
             val raw = sourceFile.readText(Charsets.UTF_8)
@@ -522,6 +526,10 @@ object PluginManager {
     )
 
     private fun loadAllFromDisk() {
+        // Plugin loading is disabled in this build: never read, parse or execute
+        // any .dolphyplugin/.js source from disk, bundled or user-installed.
+        return
+        @Suppress("UNREACHABLE_CODE")
         sourcesDir.mkdirs()
         metaDir.mkdirs()
         PluginLibraryRegistry.clearAll()
