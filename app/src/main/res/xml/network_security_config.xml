@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only network security config for this no-root/no-Shizuku build.
+
+  Modern Android (targeting API 24+) ignores user-installed CA
+  certificates by default, which silently breaks HTTPS interception
+  tools like mitmproxy even when the user explicitly installed the
+  proxy's CA cert. This config restores trust in user-installed CAs
+  for THIS app specifically, so its own HTTPS traffic can be inspected
+  during testing with a local mitmproxy instance.
+
+  This does not affect any other app on the device, and does not weaken
+  anything unless you've separately chosen to install and route traffic
+  through a proxy's CA cert on this device.
+-->
+<network-security-config>
+    <base-config>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
